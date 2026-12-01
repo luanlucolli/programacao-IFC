@@ -1,3 +1,11 @@
+"""Parte 2 — página TEXTOS.
+
+Solicite um caminho para um arquivo do sistema operacional, leia o arquivo e
+mostre as quantidades de vogais, consoantes, numerais e caracteres especiais.
+As entradas e saídas devem usar funções do Streamlit. Ao pressionar "Enviar",
+registre `TEXTOS` no log chamando `grava_log("TEXTOS")`.
+"""
+
 import streamlit as st
 
 from funcoes import grava_log as gravaLog
@@ -6,7 +14,7 @@ from funcoes import conta_vogais_consoantes as contaVogaisConsoantes
 st.title("TEXTOS")
 st.write("Informe o caminho de um arquivo de texto do computador.")
 
-caminho = st.text_input("Caminho do arquivo", placeholder="Exemplo: textos.txt")
+caminho = st.text_input("Caminho do arquivo")
 
 if st.button("Enviar"):
     gravaLog("TEXTOS")

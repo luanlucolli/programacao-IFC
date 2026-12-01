@@ -1,3 +1,14 @@
+"""Parte 2 — página IDADE.
+
+Solicite o nome e o ano de nascimento. Ao pressionar "Enviar", mostre a idade
+em anos, meses, dias e horas, por exemplo: "YY anos", "MM meses", "DD dias" e
+"HH horas". Registre `IDADE` no log chamando `grava_log("IDADE")` e use
+funções do Streamlit para entradas e saídas.
+
+Como o enunciado pede somente o ano, esta página considera 1º de janeiro,
+às 00h, como data de nascimento para estimar meses, dias e horas.
+"""
+
 from datetime import datetime
 import streamlit as st
 

@@ -1,21 +1,29 @@
+"""Projeto Final de Programação II — Parte 1."""
+
 from random import randint
 from datetime import datetime
 
-"""grava_log: recebe uma mensagem e grava no arquivo prog.log."""
-
-
 def grava_log(mensagem):
+    """Parte 1, item 2a: recebe uma mensagem e grava em `prog.log` no formato
+    `timestamp | mensagem`.
+
+    Parte 2, item 5: ao pressionar "Enviar" em um exercício, registra sua
+    identificação em `prog.log`. O exemplo usa `grava_log("TEXTOS")` e uma
+    linha como `dd/mm/YYYY HH:mm:ss - TEXTOS`.
+
+    O PDF apresenta separadores diferentes entre as Partes 1 e 2.
+    """
     timestamp = datetime.now().strftime("%d/%m/%Y %H:%M:%S")
     arquivo = open("prog.log", "a")
     arquivo.write(timestamp + " - " + mensagem + "\n")
     arquivo.close()
 
 
-"""busca_termo: função que recebe por parâmetro um arquivo para leitura e um termo de busca.
-Esta função deve retornar um array com as linhas onde o termo de busca é encontrado."""
-
-
 def busca_termo(arquivo, termo):
+    """Parte 1, item 2b: recebe um arquivo para leitura e um termo de busca.
+
+    Retorna uma lista com as linhas do arquivo onde o termo é encontrado.
+    """
     linhas = arquivo.readlines()
     linhasComTermo = []
 
@@ -26,11 +34,11 @@ def busca_termo(arquivo, termo):
     return linhasComTermo
 
 
-"""conta_termo: deve receber por parâmetro um array de frases e um termo de busca. Esta
-função deve retornar a quantidade de frases onde o termo de busca ocorre."""
-
-
 def conta_termo(frases, termo):
+    """Parte 1, item 2c: recebe uma lista de frases e um termo de busca.
+
+    Retorna a quantidade de frases em que o termo ocorre.
+    """
     frasesComTermo = 0
     for i in frases:
         if termo in i:
@@ -39,11 +47,10 @@ def conta_termo(frases, termo):
     return frasesComTermo
 
 
-"""conta_vogais_consoantes: deve receber por parâmetro uma frase e retornar a quantidade de
-vogais, consoantes, numerais e caracteres especiais"""
-
-
 def conta_vogais_consoantes(frase):
+    """Parte 1, item 2d: recebe uma frase e retorna as quantidades de vogais,
+    consoantes, numerais e caracteres especiais.
+    """
     vogais = 0
     consoantes = 0
     numerais = 0
@@ -62,21 +69,21 @@ def conta_vogais_consoantes(frase):
     return vogais, consoantes, numerais, caracteresEspeciais
 
 
-"""gera_array: deve receber por parâmetro três valores: tamanho, valor inicial e final, e retornar
-um array do tamanho indicado contendo números aleatórios entre valor inicial e final. Use list
-comprehensions."""
-
-
 def gera_array(tamanho, valorInicial, valorFinal):
+    """Parte 1, item 2e: recebe tamanho, valor inicial e valor final.
+
+    Retorna uma lista com o tamanho indicado de números aleatórios entre os
+    valores inicial e final, usando list comprehension.
+    """
     return [randint(valorInicial, valorFinal) for i in range(tamanho)]
 
 
-"""gera_matrix: deve receber por parâmetro o tamanho da matriz, em linhas e colunas. Deve
-retornar uma matriz de números aleatórios entre 100 e 999. Use a função gera_array para
-gerar as linhas e adicioná-las à matriz"""
-
-
 def gera_matrix(linhas, colunas):
+    """Parte 1, item 2f: recebe o número de linhas e colunas da matriz.
+
+    Retorna uma matriz de números aleatórios entre 100 e 999, usando
+    `gera_array` para gerar e adicionar as linhas.
+    """
     matriz = []
 
     for i in range(linhas):
@@ -85,11 +92,10 @@ def gera_matrix(linhas, colunas):
     return matriz
 
 
-"""soma_media_matriz: deve receber por parâmetro uma matriz e retornar a soma e a média de
-de todos os elementos da matriz passada por parâmetro."""
-
-
 def soma_media_matriz(matriz):
+    """Parte 1, item 2g: recebe uma matriz e retorna a soma e a média de todos
+    os elementos dela.
+    """
     soma = 0
     qtdElementos = 0
     media = 0
@@ -105,12 +111,11 @@ def soma_media_matriz(matriz):
     return soma, media
 
 
-"""calcula_idade: deve receber por parâmetro uma data (dia/mês/ano de nascimento) em
-formato string, converter a data para o formato datetime e retornar a idade em anos e meses
-(em formato string)."""
-
-
 def calcula_idade(dataNasc):
+    """Parte 1, item 2h: recebe a data de nascimento como texto no formato
+    dia/mês/ano, converte-a para `datetime` e retorna a idade em anos e meses
+    como texto.
+    """
     try:
         nascimento = datetime.strptime(dataNasc, "%d/%m/%Y").date()
 

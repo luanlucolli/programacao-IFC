@@ -1,3 +1,11 @@
+"""Parte 2 — página MATRIZES.
+
+Solicite em dois campos o número de linhas e colunas. Ao pressionar "Enviar",
+gere a matriz com essas dimensões e mostre cada linha, o somatório e a média
+geral. Ao enviar o exercício, registre `MATRIZES` no log chamando
+`grava_log("MATRIZES")`. Use funções do Streamlit para entradas e saídas.
+"""
+
 import streamlit as st
 
 from funcoes import grava_log as gravaLog

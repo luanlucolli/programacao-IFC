@@ -1,3 +1,10 @@
+"""Parte 2 — página BUSCA NO LOG.
+
+Exiba todas as entradas de `prog.log`. Acima delas, apresente um campo de busca
+e o botão "Pesquisas". Ao pesquisar uma palavra, mostre as linhas que contêm
+essa palavra e a quantidade de linhas encontradas.
+"""
+
 import streamlit as st
 
 from funcoes import busca_termo as buscaTermo
